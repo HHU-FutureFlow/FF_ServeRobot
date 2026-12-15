@@ -1,0 +1,32 @@
+# CLion
+/.idea/
+
+# CMake and Ninja
+/build/
+/cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+CMakeUserPresets.json
+.ninja_deps
+.ninja_log
+
+# Compiler and linker output
+*.o
+*.obj
+*.d
+*.su
+*.lst
+*.elf
+*.hex
+*.bin
+*.map
+
+# Temporary and OS files
+*.tmp
+*.bak
+*.log
+Thumbs.db
+Desktop.ini
+.DS_Store
