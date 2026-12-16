@@ -19,7 +19,7 @@ static uint8_t used;
 
 static CAN_HandleTypeDef *can_handle;
 
-bool bsp_can_register(uint8_t id, BSP_CAN_RX rx)
+bool bsp_can_register(uint16_t id, BSP_CAN_RX rx)
 {
     //can_handle不为空则表示can已经启动，所有的设备都在can启动前完成注册
     if (can_handle != NULL ||
@@ -44,7 +44,7 @@ bool bsp_can_register(uint8_t id, BSP_CAN_RX rx)
 }
 
 HAL_StatusTypeDef bsp_can_start(CAN_HandleTypeDef *hcan) {
-    if (hcan != NULL ||
+    if (hcan == NULL ||
         hcan->Instance != CAN1 ||
         can_handle != NULL) {
         return HAL_ERROR;
@@ -71,6 +71,12 @@ HAL_StatusTypeDef bsp_can_start(CAN_HandleTypeDef *hcan) {
         return status;
     }
 
+    status = HAL_CAN_Start(hcan);
+
+    if (status != HAL_OK) {
+        return status;
+    }
+
     can_handle = hcan;
 
     status = HAL_CAN_ActivateNotification(hcan, CAN_IT_RX_FIFO0_MSG_PENDING);
@@ -89,6 +95,7 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
         return;
     }
 
+    //can硬件fifo的深度为3，限制单次中断最多处理3帧
     for (uint8_t i = 0; i < 3; i++) {
         if (HAL_CAN_GetRxFifoFillLevel(hcan, CAN_RX_FIFO0) == 0) {
             break;
@@ -108,17 +115,37 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
             continue;
         }
 
-        for (uint8_t i = 0; i < used; i++) {
-            if (list[i].id == rx_header.StdId) {
-                list[i].rx(list[i].id, data, rx_header.DLC);
+        for (uint8_t j = 0; j < used; j++) {
+            if (list[j].id == rx_header.StdId) {
+                list[j].rx(list[j].id, data, rx_header.DLC);
+                break;
             }
-
-            break;
         }
     }
 }
 
 HAL_StatusTypeDef bsp_can_send(uint16_t id, const uint8_t *data, uint8_t length)
 {
-    //未完
+    if (can_handle == NULL ||
+        id > 0x7FF ||
+        data == NULL ||
+        length > 8) {
+        return HAL_ERROR;
+    }
+
+    CAN_TxHeaderTypeDef tx = {0};
+
+    tx.IDE = CAN_ID_STD;
+    tx.RTR = CAN_RTR_DATA;
+    tx.DLC = length;
+    tx.StdId = id;
+    tx.TransmitGlobalTime = DISABLE;
+
+    uint8_t frame[8] = {0};
+
+    memcpy(frame, data, length);
+
+    uint32_t mailbox;
+
+    return HAL_CAN_AddTxMessage(can_handle, &tx, frame, &mailbox);
 }
