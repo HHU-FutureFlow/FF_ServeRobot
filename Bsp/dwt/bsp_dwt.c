@@ -36,7 +36,7 @@ uint32_t bsp_dwt_deltaT1(uint32_t start, uint32_t end)
 
     if (CPU_Hz == 0) return 0;
 
-    return (uint32_t)((uint64_t)cycle * 1000000ULL)/CPU_Hz;
+    return (uint32_t)(((uint64_t)cycle * 1000000ULL)/CPU_Hz);
 }
 
 float bsp_dwt_deltaT2(uint32_t *last)
