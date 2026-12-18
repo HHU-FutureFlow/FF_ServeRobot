@@ -76,7 +76,7 @@ bool pid_cal(pid_controller *pid, float target, float measure, float dt, float *
 
     const pid_config *c = &pid->config;
 
-    if (dt <= 0.0f || dt >c->max_dt) {
+    if (dt <= 0.0f || dt > c->max_dt) {
         return false;
     }
 
