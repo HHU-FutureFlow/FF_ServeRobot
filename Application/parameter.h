@@ -1,8 +1,31 @@
-//
-// Created by lenovo on 2026/12/14.
-//
+/*整车参数管理*/
 
-#ifndef FF_SERVEROBOT_PARAMETER_H
-#define FF_SERVEROBOT_PARAMETER_H
+#ifndef PARAMETER_H
+#define PARAMETER_H
 
-#endif //FF_SERVEROBOT_PARAMETER_H
+/*==========电机硬件配置==========*/
+
+/*
+ *实际接入can总线的c620电调编号
+ *当前只有一台3508进行测试
+ */
+#define DJI_3508_ID    {1}
+
+/*==========系统周期配置==========*/
+
+/*
+ *整车反馈轮询的最小时间间隔，单位us
+ *理想的话目前对应1000Hz的轮询频率，实际还有主循环在跑的时间之类的影响
+ */
+#define ROBOT_POLL    1000
+
+/*==========设备监测配置==========*/
+
+/*
+ *3508电机反馈超时时间。单位ms
+ *距离最后一次有效反馈到达该时间daemon监测模块就判断电机离线
+ *当前20ms为初版的调试值
+ */
+#define DJI_3508_OVERTIME    20
+
+#endif
