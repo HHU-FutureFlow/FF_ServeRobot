@@ -67,6 +67,12 @@ add_executable(${CMAKE_PROJECT_NAME}
         Bsp/dwt/bsp_dwt.h
         Bsp/bsp_init.c
         Bsp/bsp_init.h
+        Bsp/rs485/bsp_rs485.c
+        Bsp/rs485/bsp_rs485.h
+        Modules/algorithm/crc/crc.c
+        Modules/algorithm/crc/crc.h
+        Modules/motor/unitree_motor/unitree_8010.c
+        Modules/motor/unitree_motor/unitree_8010.h
 )
 
 # Add STM32CubeMX generated sources
@@ -92,18 +98,21 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     Application/hit
 
     # Modules
+    Modules/algorithm/crc
     Modules/algorithm/filter
     Modules/algorithm/kinematics
     Modules/algorithm/pid
     Modules/daemon
     Modules/input
     Modules/motor/dji_motor
+    Modules/motor/unitree_motor
     Modules/msg_center
 
     # Board support
     Bsp
     Bsp/can
     Bsp/dwt
+    Bsp/rs485
     Bsp/usart
 )
 
