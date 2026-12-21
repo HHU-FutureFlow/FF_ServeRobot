@@ -70,7 +70,7 @@ static void motor_3508_rx(uint16_t can_id, const uint8_t *data, uint8_t length)
     //解析电机转速：byte2（高8位）；byte3（低8位）
     m->feedback.rpm = read_int16(data + 2);
 
-    //解析实际电流反馈：byte3（高8位）；byte4（低8位）
+    //解析实际电流反馈：byte4（高8位）；byte5（低8位）
     m->feedback.current_raw = read_int16(data + 4);
 
     //解析电机温度

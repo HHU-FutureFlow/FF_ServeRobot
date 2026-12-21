@@ -1,6 +1,6 @@
 #include "filter.h"
 
-#include <main.h>
+#include <math.h>
 #include <stddef.h>
 
 /**
@@ -61,9 +61,9 @@ bool filter_lpf1_cal(filter_lpf1 *f, float input, float dt, float *out)
 
     if (f->first_sample && f->tau > 0.0f) {
         //α=Δt/(τ+Δt)
-        float alpha = dt / (f->tau + dt);
+        const float alpha = dt / (f->tau + dt);
         //y(k)=αx(k)+(1-α)y(k-1);α=Δt/(τ+Δt)
-        output = alpha * input + (1-alpha) * output;
+        output = alpha * input + (1-alpha) * (f->output);
     }
 
     f->first_sample = true;
