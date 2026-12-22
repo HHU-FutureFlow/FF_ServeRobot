@@ -34,7 +34,7 @@ static int16_t read_int16(const uint8_t *p)
 {
     int32_t v = read_uint16(p);
 
-    if (v > 32768) {
+    if (v >= 32768) {
         v -= 65536;
     }
 
@@ -153,7 +153,9 @@ bool dji_3508_get(uint8_t id, dji_3508_feedback *out)
  */
 dji_tx_t dji_3508_send(uint8_t group, const int16_t cmd[4], uint16_t limit, bool enable)
 {
-    if (group >1) {
+    if (group >1 ||
+        limit > 16384 ||
+        (enable && (cmd == NULL || limit == 0))) {
         return DJI_TX_ERROR;
     }
 
@@ -163,7 +165,7 @@ dji_tx_t dji_3508_send(uint8_t group, const int16_t cmd[4], uint16_t limit, bool
     bool has_registered = false;
 
     //是否允许输出
-    bool allow = enable && cmd != NULL && limit > 0 && limit < 16384;
+    bool allow = enable;
 
     uint32_t key = __get_PRIMASK();
 

@@ -72,7 +72,8 @@ HAL_StatusTypeDef bsp_usart_send(const uint8_t *data, uint16_t length)
 {
     if (usart_handle == NULL ||
         data == NULL ||
-        length == 0) {
+        length == 0 ||
+        length > sizeof(tx)) {
         return HAL_ERROR;
     }
 
