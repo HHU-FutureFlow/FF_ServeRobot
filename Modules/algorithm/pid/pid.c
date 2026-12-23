@@ -12,7 +12,8 @@
 static float sym_limit(float value, float limit)
 {
     if (!isfinite(value) ||
-        !isfinite(limit)) {
+        !isfinite(limit) ||
+        limit <= 0.0f) {
         return 0.0f;
     }
 
@@ -50,7 +51,9 @@ bool pid_init(pid_controller *pid, const pid_config *config)
         !isfinite(c.d_tau) ||
         c.d_tau < 0.0f ||
         !isfinite(c.max_dt) ||
-        c.max_dt < 0.0f) {
+        c.max_dt <= 0.0f ||
+        !isfinite(c.out_limit) ||
+        c.out_limit <= 0.0f) {
         return false;
     }
 
@@ -94,7 +97,12 @@ bool pid_cal(pid_controller *pid, float target, float measure, float dt, float *
 
     const pid_config *c = &pid->config;
 
-    if (dt <= 0.0f || dt > c->max_dt) {
+    if (dt <= 0.0f ||
+        dt > c->max_dt ||
+        !isfinite(target) ||
+        !isfinite(measure) ||
+        !isfinite(dt)) {
+        pid->has_history = false;
         return false;
     }
 

@@ -47,8 +47,6 @@ bool filter_lpf1_cal(filter_lpf1 *f, float input, float dt, float *out)
         return false;
     }
 
-    *out = 0.0f;
-
     //滤波器地址不能为空；滤波器必须完成初始化；时间间隔必须大于0
     if (f == NULL ||
         !f->ready ||
@@ -68,7 +66,7 @@ bool filter_lpf1_cal(filter_lpf1 *f, float input, float dt, float *out)
         //α=Δt/(τ+Δt)
         const float alpha = dt / (f->tau + dt);
         //y(k)=αx(k)+(1-α)y(k-1);α=Δt/(τ+Δt)
-        output = alpha * input + (1-alpha) * (f->output);
+        output = alpha * input + (1.0f-alpha) * (f->output);
     }
 
     f->first_sample = true;

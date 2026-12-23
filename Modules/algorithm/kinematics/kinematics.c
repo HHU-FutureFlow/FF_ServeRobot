@@ -71,7 +71,8 @@ bool kinematics_inverse(const kinematics_config *c, const body_speed *speed, flo
 bool kinematics_forward(const kinematics_config *c, const float rpm[WHEEL_NUM], body_speed *speed)
 {
     if (!kinematics_valid(c) ||
-        rpm == NULL) {
+        rpm == NULL ||
+        speed == NULL) {
         return false;
     }
 
@@ -80,7 +81,7 @@ bool kinematics_forward(const kinematics_config *c, const float rpm[WHEEL_NUM], 
             return false;
         }
     }
-    
+
     const float lf = rpm[WHEEL_LF];
     const float rf = rpm[WHEEL_RF];
     const float lb = rpm[WHEEL_LB];

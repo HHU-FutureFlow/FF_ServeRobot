@@ -55,7 +55,7 @@ float bsp_dwt_deltaT2(uint32_t *last)
 static uint32_t cyccnt_last = 0;
 static uint64_t cyccnt64 = 0;
 
-uint64_t bsp_dwt_get(void)
+uint64_t bsp_dwt_get_us(void)
 {
     if (CPU_Hz == 0) {
         return 0;
@@ -78,7 +78,7 @@ uint64_t bsp_dwt_get(void)
     return (total_cycle * 1000000ULL) / CPU_Hz;
 }
 
-void bsp_dwt_delay(uint32_t us) {
+void bsp_dwt_delay_us(uint32_t us) {
     if (CPU_Hz == 0) return;
 
     uint32_t start = DWT->CYCCNT;

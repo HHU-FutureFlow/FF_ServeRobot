@@ -1,4 +1,4 @@
-/*当前配置主频为180MHz，1s经过180000000个CPU周期*/
+/*当前配置主频为168MHz，1s经过168000000个CPU周期*/
 
 #ifndef BSP_DWT_H
 #define BSP_DWT_H
@@ -33,5 +33,17 @@ bool bsp_dwt_init(void);
  *@return 时间差，单位为s
  */
 float bsp_dwt_deltaT2(uint32_t *last);
+
+/**
+ *@brief 获取DWT累计时间（需间隔小于23.86s调用以防32位计数回绕）
+ *@return 累计时间，单位us
+ */
+uint64_t bsp_dwt_get_us(void);
+
+/**
+ *@brief 微秒级阻塞延时
+ *@param us 延时时间，单位us
+ */
+void bsp_dwt_delay_us(uint32_t us);
 
 #endif
