@@ -96,7 +96,8 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
     }
 
     //can硬件fifo的深度为3，限制单次中断最多处理3帧
-    for (uint8_t i = 0; i < 3; i++) {
+    //放宽上限为16，读空fifo;发送前检查空闲邮箱数
+    for (uint8_t i = 0; i < 16 && HAL_CAN_GetRxFifoFillLevel(hcan, CAN_RX_FIFO0) > 0; i++) {
         if (HAL_CAN_GetRxFifoFillLevel(hcan, CAN_RX_FIFO0) == 0) {
             break;
         }
@@ -144,6 +145,11 @@ HAL_StatusTypeDef bsp_can_send(uint16_t id, const uint8_t *data, uint8_t length)
     uint8_t frame[8] = {0};
 
     memcpy(frame, data, length);
+
+    if (HAL_CAN_GetState(can_handle) == HAL_CAN_STATE_LISTENING &&
+        HAL_CAN_GetTxMailboxesFreeLevel(can_handle) == 0) {
+        return HAL_BUSY;
+    }
 
     uint32_t mailbox;
 

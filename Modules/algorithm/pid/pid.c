@@ -11,6 +11,11 @@
  */
 static float sym_limit(float value, float limit)
 {
+    if (!isfinite(value) ||
+        !isfinite(limit)) {
+        return 0.0f;
+    }
+
     if (value > limit) {
         return limit;
     }
@@ -32,9 +37,22 @@ bool pid_init(pid_controller *pid, const pid_config *config)
     }
 
     //对于配置的参数临时保存：如果config为空，则全0；复制过来可以避免初始化原有参数都清零
-    pid_config c = config ? *config : (pid_config){0};
+    const pid_config c = config ? *config : (pid_config){0};
 
     *pid = (pid_controller){0};
+
+    if (config == NULL ||
+        !isfinite(c.kp) ||
+        !isfinite(c.ki) ||
+        !isfinite(c.kd) ||
+        !isfinite(c.i_limit) ||
+        c.i_limit < 0.0f ||
+        !isfinite(c.d_tau) ||
+        c.d_tau < 0.0f ||
+        !isfinite(c.max_dt) ||
+        c.max_dt < 0.0f) {
+        return false;
+    }
 
     pid->config = c;
     pid->ready = true;

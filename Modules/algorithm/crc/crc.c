@@ -7,6 +7,9 @@
  */
 uint16_t crc16_ccitt(const uint8_t *data, size_t length)
 {
+    if (data == NULL && length > 0U) {
+        return 0x0000U;
+    }
     uint16_t crc = 0x0000U;
 
     for (size_t i = 0; i < length; i++) {

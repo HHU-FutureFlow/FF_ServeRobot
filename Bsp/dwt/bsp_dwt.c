@@ -52,3 +52,37 @@ float bsp_dwt_deltaT2(uint32_t *last)
     return (float)cycle/(float)CPU_Hz;
 }
 
+static uint32_t cyccnt_last = 0;
+static uint64_t cyccnt64 = 0;
+
+uint64_t bsp_dwt_get(void)
+{
+    if (CPU_Hz == 0) {
+        return 0;
+    }
+
+    uint32_t key = __get_PRIMASK();
+
+    __disable_irq();
+
+    uint32_t now = DWT->CYCCNT;
+
+    cyccnt64 += (uint32_t)(now - cyccnt_last);
+
+    cyccnt_last = now;
+
+    uint64_t total_cycle = cyccnt64;
+
+    __set_PRIMASK(key);
+
+    return (total_cycle * 1000000ULL) / CPU_Hz;
+}
+
+void bsp_dwt_delay(uint32_t us) {
+    if (CPU_Hz == 0) return;
+
+    uint32_t start = DWT->CYCCNT;
+    uint32_t ticks = (uint32_t)(((uint64_t)us * CPU_Hz) / 1000000ULL);
+
+    while ((uint32_t)(DWT->CYCCNT - start) < ticks) {}
+}

@@ -7,7 +7,8 @@
  */
 bool daemon_init(daemon_t *dst, uint32_t overtime)
 {
-    if (dst == NULL) {
+    if (dst == NULL ||
+        overtime == 0U) {
         return false;
     }
 
