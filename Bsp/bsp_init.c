@@ -4,7 +4,6 @@
 #include "bsp_dwt.h"
 #include "bsp_usart.h"
 
-#include "usart.h"
 #include "can.h"
 
 /**
@@ -12,24 +11,18 @@
  */
 bool bsp_init(void)
 {
-    //初始化dwt
-    if (!bsp_dwt_init()) {
-        return false;
-    }
-
-    //检查usart6 dma
-    if (huart6.hdmarx == NULL) {
-        return false;
-    }
-
-    //启动串口dma接收
-    return bsp_usart_start(&huart6) == HAL_OK;
+    //初始化dwt计时器
+    return bsp_dwt_init();
 }
 
 /**
  *@brief 在电机注册完成后启动的bsp
  */
 bool bsp_start(void) {
-    //启动can1
+    //启动所有已注册的串口的dma空闲接收
+    if (!bsp_usart_start_all()) {
+        return false;
+    }
+
     return bsp_can_start(&hcan1) == HAL_OK;
 }
