@@ -27,6 +27,10 @@
 /* USER CODE BEGIN Includes */
 
 #include "bsp_init.h"
+#include "bsp_dwt.h"
+#include "bsp_log.h"
+#include "parameter.h"
+#include <math.h>
 
 /* USER CODE END Includes */
 
@@ -102,9 +106,16 @@ int main(void)
     Error_Handler();
   }
 
+  if (!bsp_log_init(&huart3)) {
+    Error_Handler();
+  }
+
   if (!bsp_start()) {
     Error_Handler();
   }
+
+  uint32_t last_tick = bsp_dwt_now();
+  uint32_t loop_cnt = 0U;
 
   /* USER CODE END 2 */
 
@@ -115,6 +126,17 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    uint32_t now = bsp_dwt_now();
+    if (bsp_dwt_deltaT1(last_tick, now) >= ROBOT_POLL) {
+      last_tick = now;
+      loop_cnt++;
+
+      if ((loop_cnt % 10U) == 0U) {
+        const float t = (float)loop_cnt * 0.001f;
+        const float ch[2] = {sinf(6.283185f * t), cosf(6.283185f * t)};
+        (void)bsp_log_vofa(ch, 2U);
+      }
+    }
   }
   /* USER CODE END 3 */
 }

@@ -73,6 +73,8 @@ add_executable(${CMAKE_PROJECT_NAME}
         Modules/algorithm/crc/crc.h
         Modules/motor/unitree_motor/unitree_8010.c
         Modules/motor/unitree_motor/unitree_8010.h
+        Bsp/log/bsp_log.c
+        Bsp/log/bsp_log.h
 )
 
 # Add STM32CubeMX generated sources
@@ -112,6 +114,7 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     Bsp
     Bsp/can
     Bsp/dwt
+    Bsp/log
     Bsp/rs485
     Bsp/usart
 )
