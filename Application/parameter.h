@@ -12,6 +12,23 @@
  */
 #define DJI_3508_ID    {1,2,3,4}
 
+/*
+ *底盘1CAN发送组号:0对应电调ID1~4(0x200);1对应电调ID5~8(0x1FF)
+ */
+#define CHASSIS_MOTOR_GROUP    0U
+
+/*
+ *四轮安装方向符号：
+ *kinematics.c约定“从轮外侧看顺时针旋转（即整车逆时针自转切线方向）”为正轮速；
+ *实际电机正转方向与该约定一致填1.0f，反向装填-1.0f
+ */
+#define CHASSIS_WHEEL_DIR    {1.0f, 1.0f, 1.0f, 1.0f}
+
+/*
+ *底盘3508定制行星减速箱减速比（15.8:1）
+ */
+#define M3508_GEAR_RATIO    15.8f
+
 /*===========底盘机械参数==========*/
 
 //车轮半径，单位m（未定）
@@ -25,13 +42,23 @@
 
 /*===========底盘控制参数==========*/
 
-//车轮允许的最大转速
+//车轮允许的最大转速，15.8:1减速箱空载极限约570rpm
 #define CHASSIS_RPM_LIMIT    0.0f
 
-//速度环比例系数
-#define CHASSIS_SPEED_KP    0.0f
-//速度环积分系数
-#define CHASSIS_SPEED_KI    0.0f
+//3508 C620 电调电流指令绝对值上限（满量程 16384U 对应 ±20A）
+#define CHASSIS_CURRENT_LIMIT    16384U
+
+//平动速度斜坡最大加速度与自转角速度斜坡最大角加速度，防全向轮起步打滑
+#define CHASSIS_ACC_XY            4.0f
+#define CHASSIS_ACC_WZ            8.0f
+
+//轮速环PID参数（以轮子输出轴RPM 闭环单位）
+#define CHASSIS_SPEED_KP         0.0f
+#define CHASSIS_SPEED_KI         0.0f
+#define CHASSIS_SPEED_KD         0.0f
+#define CHASSIS_SPEED_I_LIMIT    6000.0f    //积分抗饱和限幅（电调原始电流单位）
+#define CHASSIS_SPEED_D_TAU      0.01f      //D项一阶低通滤波时间常数(s)
+#define CHASSIS_SPEED_MAX_DT     0.05f      //PID与斜坡最大允许步长(s)
 
 /*==========系统周期配置==========*/
 
@@ -49,5 +76,11 @@
  *当前20ms为初版的调试值
  */
 #define DJI_3508_OVERTIME    20U
+
+/*
+ *底盘控制指令超时保护时间，单位ms
+ *超过该时间未收到新的cmd更新则强制切零电流停车
+ */
+#define CHASSIS_CMD_OVERTIME        100U
 
 #endif
