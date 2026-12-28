@@ -75,6 +75,8 @@ add_executable(${CMAKE_PROJECT_NAME}
         Modules/motor/unitree_motor/unitree_8010.h
         Bsp/log/bsp_log.c
         Bsp/log/bsp_log.h
+        Modules/algorithm/ramp/ramp.c
+        Modules/algorithm/ramp/ramp.h
 )
 
 # Add STM32CubeMX generated sources
@@ -104,6 +106,7 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     Modules/algorithm/filter
     Modules/algorithm/kinematics
     Modules/algorithm/pid
+    Modules/algorithm/ramp
     Modules/daemon
     Modules/input
     Modules/motor/dji_motor
