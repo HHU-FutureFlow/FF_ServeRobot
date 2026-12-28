@@ -223,7 +223,7 @@ void HAL_UART_ErrorCallback(UART_HandleTypeDef *huart)
         return;
     }
 
-    //终止异常接收状态后再挂起dma接收
-    (void)HAL_UART_AbortReceive_IT(huart);
+    //必须使用阻塞式AbortReceive确保RxState立即回到READY，否则紧接着重启DMA会返回HAL_BUSY导致接收永久卡死
+    (void)HAL_UART_AbortReceive(huart);
     (void)start_rx_dma(dev);
 }
