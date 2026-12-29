@@ -35,8 +35,7 @@ bool bsp_dwt_init(void);
 float bsp_dwt_deltaT2(uint32_t *last);
 
 /**
- *@brief 获取DWT累计时间（需间隔小于23.86s调用以防32位计数回绕）
- *@return 累计时间，单位us
+ *@brief 获取DWT累计时间，168MHz时的回绕大概是25.57s，一个回绕周期必须调用一次
  */
 uint64_t bsp_dwt_get_us(void);
 

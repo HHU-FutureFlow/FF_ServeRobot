@@ -95,8 +95,7 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
         return;
     }
 
-    //can硬件fifo的深度为3，限制单次中断最多处理3帧
-    //放宽上限为16，读空fifo;发送前检查空闲邮箱数
+    //每次中断最多处理16帧，fifo为空时提前退出
     for (uint8_t i = 0; i < 16 && HAL_CAN_GetRxFifoFillLevel(hcan, CAN_RX_FIFO0) > 0; i++) {
         if (HAL_CAN_GetRxFifoFillLevel(hcan, CAN_RX_FIFO0) == 0) {
             break;

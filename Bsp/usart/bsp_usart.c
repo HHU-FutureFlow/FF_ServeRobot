@@ -186,6 +186,12 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
         return;
     }
 
+    //HAL_UARTEx_RxEventCallback()可以由HT事件完成（半传输），不进行判断会读错缓冲区导致数据丢失
+    //增加对半传输事件的判断
+    if (HAL_UARTEx_GetRxEventType(huart) == HAL_UART_RXEVENT_HT) {
+        return;
+    }
+
     //取出刚刚接收完的缓冲区，切换到另一块并重启dma
     const uint8_t *old_buf = dev->rx_buf[dev->rx_idx];
 

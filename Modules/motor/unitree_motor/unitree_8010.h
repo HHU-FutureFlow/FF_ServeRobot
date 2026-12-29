@@ -39,8 +39,8 @@ typedef struct {
     float pos;                   //输出轴期望角度（rad）
     float vel;                   //输出轴期望角速度（rad/s）
     float torque;                //输出轴前馈力矩（N*m）
-    float kp;                    //位置刚度系数（0~25.599）
-    float kd;                    //速度阻尼系数（0~25.599）
+    float kp;                    //转子端位置刚度系数（0~25.599）
+    float kd;                    //转子端速度阻尼系数（0~25.599）
 }unitree_8010_cmd;
 
 /**
@@ -48,7 +48,7 @@ typedef struct {
  */
 typedef struct {
     uint8_t mode;             //电机当前回报的工作状态
-    uint8_t error;           //电机错误码（0正常，1过热，2过流，3过压，4编码器故障）
+    uint8_t error;            //电机错误码（0正常，1过热，2过流，3过压，4编码器故障）
     int8_t temp;              //电机温度（℃）
     uint16_t foot_force;      //足端力原始采样值（目前好像没啥用）
     float pos;                //输出轴实际角度（rad）

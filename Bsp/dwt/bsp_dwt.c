@@ -6,7 +6,7 @@ static uint32_t CPU_Hz;
 
 bool bsp_dwt_init(void)
 {
-    CPU_Hz = HAL_RCC_GetHCLKFreq();    //当前为180000000Hz，后续主频修改这里不用改
+    CPU_Hz = HAL_RCC_GetHCLKFreq();    //当前为168MHz，后续主频修改这里不用改
 
     if (CPU_Hz == 0) return false;
 
