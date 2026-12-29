@@ -83,4 +83,14 @@
  */
 #define CHASSIS_CMD_OVERTIME        100U
 
+/*==========遥控器与指令映射配置==========*/
+
+//遥控器掉线超时时间（ms）（通过是否收到有效crc帧进行判断）
+#define RC_OVERTIME    200UINT8_C
+
+//手柄摇杆满偏对应的底盘期望速度上限（暂设为0）
+#define CHASSIS_MAX_VX    0.0f    //前进/后退最大速度（m/s）
+#define CHASSIS_MAX_VY    0.0f    //左移/右移最大速度（m/s）
+#define CHASSIS_MAX_WZ    0.0f    //原地自转最大角速度（rad/s）
+
 #endif
