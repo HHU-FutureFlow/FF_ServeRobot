@@ -33,7 +33,7 @@ typedef struct {
 typedef struct {
     bool all_online;              //4个3508是否全部在线
     uint8_t online_mask;          //bit0~bit3分别对应：LF，RF，LB，RB
-    body_speed actual_speed;      //由轮速正解得到的实际车体中心速度
+    body_speed robot_actual_speed;      //由轮速正解得到的实际车体中心速度
     float wheel_target_rpm[4];    //各轮目标输出轴转速
     float wheel_actual_rpm[4];    //各轮实测输出轴转速
 }chassis_fdb_t;
