@@ -86,11 +86,15 @@
 /*==========遥控器与指令映射配置==========*/
 
 //遥控器掉线超时时间（ms）（通过是否收到有效crc帧进行判断）
-#define RC_OVERTIME    200UINT8_C
+#define RC_OVERTIME    200U
 
 //手柄摇杆满偏对应的底盘期望速度上限（暂设为0）
 #define CHASSIS_MAX_VX    0.0f    //前进/后退最大速度（m/s）
 #define CHASSIS_MAX_VY    0.0f    //左移/右移最大速度（m/s）
 #define CHASSIS_MAX_WZ    0.0f    //原地自转最大角速度（rad/s）
+
+//遥控接收归一化后的死区阈值
+#define RC_STICK_DEADZONE    0.05f
+#define RC_TRIG_DEADZONE     0.05f
 
 #endif
