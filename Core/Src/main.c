@@ -28,6 +28,7 @@
 
 #include "bsp_init.h"
 #include "bsp_log.h"
+#include "robot.h"
 
 /* USER CODE END Includes */
 
@@ -107,6 +108,10 @@ int main(void)
     Error_Handler();
   }
 
+  if (!robot_init()) {
+    Error_Handler();
+  }
+
   if (!bsp_start()) {
     Error_Handler();
   }
@@ -120,6 +125,7 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    robot_task();
   }
   /* USER CODE END 3 */
 }
